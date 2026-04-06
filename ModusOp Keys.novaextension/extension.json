@@ -1,0 +1,130 @@
+{
+  "identifier": "app.modusop.keys",
+  "name": "ModusOp Keys",
+  "organization": "ModusOp",
+  "description": "Per-project credentials sidebar for Nova. Store passwords, API keys, and tokens securely in macOS Keychain.",
+  "version": "1.0.0",
+  "categories": ["sidebars"],
+  "license": "MIT",
+  "homepage": "https://modusop.app/extensions/nova-keys",
+  "bugs": "https://modusop.app/extensions/nova-keys/issues",
+  "main": "main.js",
+
+  "activationEvents": ["*"],
+
+  "entitlements": {
+    "clipboard": true,
+    "credentials": true,
+    "filesystem": "readwrite"
+  },
+
+  "config": [
+    {
+      "key": "modusop.keys.clipboardClearSeconds",
+      "title": "Clipboard auto-clear (seconds)",
+      "description": "Seconds before copied passwords are cleared from clipboard. Set to 0 to disable.",
+      "type": "number",
+      "default": 30
+    },
+    {
+      "key": "modusop.keys.revealSeconds",
+      "title": "Password reveal duration (seconds)",
+      "description": "Seconds before a revealed password is re-masked.",
+      "type": "number",
+      "default": 3
+    }
+  ],
+
+  "sidebars": [
+    {
+      "id": "modusop.keys.sidebar",
+      "name": "ModusOp Keys",
+      "smallImage": "sidebar-small",
+      "smallSelectedImage": "sidebar-small",
+      "largeImage": "sidebar-large",
+      "largeSelectedImage": "sidebar-large",
+      "sections": [
+        {
+          "id": "modusop.keys.credentials",
+          "name": "Credentials",
+          "placeholderText": "No credentials stored. Click + to add.",
+          "headerCommands": [
+            {
+              "title": "Add",
+              "image": "__builtin.add",
+              "command": "modusop.keys.add"
+            },
+            {
+              "title": "Refresh",
+              "image": "__builtin.refresh",
+              "command": "modusop.keys.refresh"
+            }
+          ],
+          "contextCommands": [
+            {
+              "title": "Copy Password",
+              "command": "modusop.keys.copyPassword",
+              "when": "viewItem == 'entry'"
+            },
+            {
+              "title": "Copy Username",
+              "command": "modusop.keys.copyUsername",
+              "when": "viewItem == 'entry'"
+            },
+            {
+              "title": "Open URL",
+              "command": "modusop.keys.openURL",
+              "when": "viewItem == 'entry'"
+            },
+            {
+              "title": "Reveal Password",
+              "command": "modusop.keys.revealPassword",
+              "when": "viewItem == 'entry'"
+            },
+            {
+              "title": "Edit Entry",
+              "command": "modusop.keys.editEntry",
+              "when": "viewItem == 'entry'"
+            },
+            {
+              "title": "Delete Entry",
+              "command": "modusop.keys.deleteEntry",
+              "when": "viewItem == 'entry'"
+            },
+            {
+              "title": "Edit Category",
+              "command": "modusop.keys.editCategory",
+              "when": "viewItem == 'category'"
+            },
+            {
+              "title": "Delete Category",
+              "command": "modusop.keys.deleteCategory",
+              "when": "viewItem == 'category'"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+
+  "commands": {
+    "extensions": [
+      {
+        "title": "Add Entry",
+        "command": "modusop.keys.add"
+      },
+      {
+        "title": "Add Category",
+        "command": "modusop.keys.addCategory"
+      },
+      {
+        "title": "Refresh",
+        "command": "modusop.keys.refresh"
+      },
+      {
+        "title": "Initialise Keys",
+        "command": "modusop.keys.init"
+      }
+    ]
+  }
+}
